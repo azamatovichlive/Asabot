@@ -1,0 +1,11 @@
+services:
+  - type: worker
+    name: asabot-telegram
+    env: docker
+    plan: free
+    autoDeploy: true
+    envVars:
+      - key: TOKEN
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
