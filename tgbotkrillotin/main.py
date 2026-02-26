@@ -15,6 +15,11 @@ load_dotenv()
 TOKEN = os.getenv("TOKEN")
 OPENAI_KEY = os.getenv("OPENAI_API_KEY")
 
+if not TOKEN:
+    raise RuntimeError("TOKEN topilmadi. Hosting env variable ichida TOKEN ni sozlang.")
+if not OPENAI_KEY:
+    raise RuntimeError("OPENAI_API_KEY topilmadi. Hosting env variable ichida OPENAI_API_KEY ni sozlang.")
+
 # 🧠 OpenAI client
 client = OpenAI(api_key=OPENAI_KEY)
 
